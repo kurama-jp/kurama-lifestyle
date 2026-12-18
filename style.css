@@ -52,3 +52,5 @@ footer{border-top:1px solid var(--hair);padding:18px 0 30px;color:var(--muted);f
   .wordmark{font-size:24px;}
   h1{font-size:21px;}
 }
+
+.page-img { width: 100%; height: auto; border-radius: 10px; margin: 0.8em 0 1.2em; display: block; }
