@@ -53,4 +53,5 @@ footer{border-top:1px solid var(--hair);padding:18px 0 30px;color:var(--muted);f
   h1{font-size:21px;}
 }
 
-.page-img { width: 100%; height: auto; border-radius: 10px; margin: 0.8em 0 1.2em; display: block; }
+.page-img { width: 100%; max-width: 100%; height: auto; margin: 0.8em 0 1.2em; display: block; }
+@media (min-width:760px){ .page-img{ border-radius: 10px; } }
