@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://kurama-jp.github.io/kurama-lifestyle/img/hero.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261219b">
+<link rel="stylesheet" href="style.css?v=20261219c">
 </head>
 <body>
 <div class="wrap">
@@ -27,22 +27,18 @@
 <main>
 
 <p class="ad-note">このサイトには広告リンクがあります。</p>
-<img class="page-img" src="img/hero.webp" alt="夕方の食卓に並ぶごはんとおかずのイラスト" width="1200" height="675">
+<div class="hero-zoom"><img src="img/hero.webp" alt="夕方の食卓に並ぶごはんとおかずのイラスト" width="1200" height="675"></div>
 
 <p>「自炊が続かない」「買い物に行く時間がない」。そういうときに候補に上がる宅食や食材宅配は、会社ごとに料金の組み立てがかなり違います。1食の値段に送料が含まれる会社もあれば、別にかかる会社もあります。定期の縛りも、ある会社とない会社があります。</p>
 <p>このサイトには、各社の公式サイトで調べた料金と条件を、比べられる形で置いています。書いてあるのは値段と条件の話だけです。使った感想を書くサイトではないので、そのつもりで読んでください。値段には調べた日付を付けてあるので、申し込む前にリンク先で確かめてください。</p>
 
 <h2>悩みから探す</h2>
-<ul class="plain">
-  <li><a href="takushoku.html">自炊が続かない。宅食の1食あたりはいくら？</a><br>
-  <span class="cat-desc">ツクリオ、ワタミの宅食ダイレクト、noshの3社を、1食単価・送料・縛りで比べます。</span></li>
-  <li><a href="shokuzai.html">買い物に行く時間がない。食材宅配はいくらかかる？</a><br>
-  <span class="cat-desc">コープデリとOisixを、手数料・送料・対象地域で比べます。</span></li>
-  <li><a href="hikari.html">光回線の乗り換え。月額と解約金はいくら？</a><br>
-  <span class="cat-desc">DTI光、@nifty光、ドコモ光を、月額・工事費・契約期間と解約金で比べます。</span></li>
-  <li><a href="sim.html">スマホ代が高い。格安SIMは月いくらになる？</a><br>
-  <span class="cat-desc">UQ mobile、LIBMO、楽天モバイルを、データ量別の月額・割引の条件・通話料金で比べます。</span></li>
-</ul>
+<div class="rail" id="rail">
+  <a href="takushoku.html"><img src="img/takushoku.webp" alt="宅食の弁当と惣菜の容器のイラスト" width="1200" height="675"><span class="cap">自炊が続かない</span><span class="sub">宅食の1食あたりはいくら？ 3社を単価・送料・縛りで比べます。</span></a>
+  <a href="shokuzai.html"><img src="img/shokuzai.webp" alt="食材宅配の箱に入った野菜と食材のイラスト" width="1200" height="675"><span class="cap">買い物に行く時間がない</span><span class="sub">食材宅配はいくらかかる？ 手数料・送料・対象地域で比べます。</span></a>
+  <a href="hikari.html"><img src="img/hikari.webp" alt="部屋の棚に置かれたWi-Fiルーターのイラスト" width="1200" height="675"><span class="cap">光回線の乗り換え</span><span class="sub">月額と解約金はいくら？ 3社を工事費・契約期間で比べます。</span></a>
+  <a href="sim.html"><img src="img/sim.webp" alt="スマホと家計メモのイラスト" width="1200" height="675"><span class="cap">スマホ代が高い</span><span class="sub">格安SIMは月いくらになる？ データ量別の月額で比べます。</span></a>
+</div>
 
 <h2>比べ方の方針</h2>
 <p>料金はすべて公式サイトの表示で確認し、確認した日付を付けます。1食あたりの単価は、送料を含むかどうかを明記して計算します。公式で確認できなかった項目は、推測で埋めずに「確認できず」と書きます。</p>
@@ -50,5 +46,39 @@
 </main>
 <footer>クラマのくらし — <a href="about.html">このサイトについて・広告について</a></footer>
 </div>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // スクロールでふわっと表示
+  var targets = document.querySelectorAll('main h2, main article, main .rail, main ul.plain li');
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold: 0.12});
+    targets.forEach(function(t){ t.classList.add('fade'); io.observe(t); });
+  }
+  // カルーセルの自動送り（触ったら止まる）
+  var rail = document.getElementById('rail');
+  if (rail && !reduce) {
+    var timer = null, stopped = false;
+    function step(){
+      var card = rail.querySelector('a');
+      if (!card) return;
+      var w = card.getBoundingClientRect().width + 14;
+      if (rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8) {
+        rail.scrollTo({left: 0, behavior: 'smooth'});
+      } else {
+        rail.scrollBy({left: w, behavior: 'smooth'});
+      }
+    }
+    function start(){ if(!stopped && !timer) timer = setInterval(step, 4200); }
+    function stop(){ stopped = true; if(timer){ clearInterval(timer); timer = null; } }
+    ['pointerdown','touchstart','wheel'].forEach(function(ev){ rail.addEventListener(ev, stop, {passive:true}); });
+    rail.addEventListener('mouseenter', function(){ if(timer){clearInterval(timer); timer=null;} });
+    rail.addEventListener('mouseleave', start);
+    start();
+  }
+})();
+</script>
 </body>
 </html>
