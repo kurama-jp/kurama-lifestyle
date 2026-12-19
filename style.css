@@ -55,3 +55,24 @@ footer{border-top:1px solid var(--hair);padding:18px 0 30px;color:var(--muted);f
 
 .page-img { width: 100%; max-width: 100%; height: auto; margin: 0.8em 0 1.2em; display: block; }
 @media (min-width:760px){ .page-img{ border-radius: 10px; } }
+
+/* スマホとPCの両対応 */
+img{max-width:100%;height:auto;}
+body{font-size:clamp(15.5px,1.05vw + 12px,17px);}
+.wordmark{font-size:clamp(24px,4.5vw,32px);}
+h1{font-size:clamp(21px,3.6vw,27px);line-height:1.5;}
+h2{font-size:clamp(18px,2.8vw,21px);line-height:1.55;}
+nav a{padding:8px 2px;}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--main);outline-offset:2px;}
+@media (max-width:759px){
+  .wrap{padding:0 16px;}
+  body{line-height:1.85;}
+  table{font-size:13px;}
+  th,td{padding:7px 5px;}
+  .specs{font-size:14.5px;}
+}
+@media (min-width:760px){
+  .wrap{padding:0 28px;}
+  main{padding-bottom:72px;}
+  table{font-size:15px;}
+}
