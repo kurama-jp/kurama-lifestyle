@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://kurama-jp.github.io/kurama-lifestyle/img/hero.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261219d">
+<link rel="stylesheet" href="style.css?v=20261219e">
 </head>
 <body>
 <div class="wrap">
@@ -27,7 +27,8 @@
 <main>
 
 <p class="ad-note">このサイトには広告リンクがあります。</p>
-<div class="hero-zoom"><img src="img/hero.webp" alt="夕方の食卓に並ぶごはんとおかずのイラスト" width="1200" height="675"></div>
+<div class="hero-zoom" id="hero"><img src="img/hero.webp" alt="夕方の食卓に並ぶごはんとおかずのイラスト" width="1200" height="675"><canvas id="spark"></canvas></div>
+<p class="note">絵をタップすると、小さな花火が上がります。</p>
 
 <p>「自炊が続かない」「買い物に行く時間がない」。そういうときに候補に上がる宅食や食材宅配は、会社ごとに料金の組み立てがかなり違います。1食の値段に送料が含まれる会社もあれば、別にかかる会社もあります。定期の縛りも、ある会社とない会社があります。</p>
 <p>このサイトには、各社の公式サイトで調べた料金と条件を、比べられる形で置いています。書いてあるのは値段と条件の話だけです。使った感想を書くサイトではないので、そのつもりで読んでください。値段には調べた日付を付けてあるので、申し込む前にリンク先で確かめてください。</p>
@@ -78,6 +79,58 @@
     rail.addEventListener('mouseleave', start);
     start();
   }
+})();
+</script>
+<script>
+// 絵をタップすると花火が上がる（小さな遊び）
+(function(){
+  var hero = document.getElementById('hero');
+  var canvas = document.getElementById('spark');
+  if (!hero || !canvas) return;
+  var ctx = canvas.getContext('2d');
+  var parts = [], raf = null;
+  var colors = ['#e8c872','#b0532a','#3e5f4c','#7fb069','#e5989b','#f4e1c1'];
+  function resize(){
+    canvas.width = hero.clientWidth;
+    canvas.height = hero.clientHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  function burst(x, y){
+    for (var i = 0; i < 46; i++) {
+      var a = Math.random() * Math.PI * 2;
+      var v = 1.2 + Math.random() * 3.4;
+      parts.push({
+        x: x, y: y,
+        vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.2,
+        life: 1, decay: 0.011 + Math.random() * 0.014,
+        r: 1.4 + Math.random() * 2.2,
+        c: colors[(Math.random() * colors.length) | 0]
+      });
+    }
+    if (!raf) tick();
+  }
+  function tick(){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    parts = parts.filter(function(p){ return p.life > 0; });
+    parts.forEach(function(p){
+      p.x += p.vx; p.y += p.vy;
+      p.vy += 0.045; p.vx *= 0.985;
+      p.life -= p.decay;
+      ctx.globalAlpha = Math.max(p.life, 0);
+      ctx.fillStyle = p.c;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    if (parts.length) { raf = requestAnimationFrame(tick); }
+    else { raf = null; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+  }
+  hero.addEventListener('pointerdown', function(e){
+    var rect = hero.getBoundingClientRect();
+    burst(e.clientX - rect.left, e.clientY - rect.top);
+  });
 })();
 </script>
 </body>
