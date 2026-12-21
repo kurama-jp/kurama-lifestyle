@@ -111,3 +111,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 
 .hero-zoom{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;}
 .hero-zoom canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+
+/* 比較表：スマホでは横スクロールし、項目名の列は左に残す */
+.table-scroll{-webkit-overflow-scrolling:touch;}
+.table-scroll table{min-width:600px;}
+.table-scroll th:first-child{position:sticky;left:0;background:var(--bg);z-index:1;}
