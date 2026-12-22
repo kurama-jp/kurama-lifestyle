@@ -116,3 +116,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .table-scroll{-webkit-overflow-scrolling:touch;}
 .table-scroll table{min-width:600px;}
 .table-scroll th:first-child{position:sticky;left:0;background:var(--bg);z-index:1;}
+
+/* 2026-12-22 デザイン改善：横スクロールできる場所は右端を薄くして続きを示す */
+a{text-underline-offset:3px;text-decoration-thickness:1px;}
+::selection{background:#e7ddc8;}
+article h2{padding-left:12px;border-left:3px solid var(--main);}
+@media (max-width:759px){
+  nav,.rail{-webkit-mask-image:linear-gradient(to right,#000 92%,transparent);mask-image:linear-gradient(to right,#000 92%,transparent);}
+  .table-scroll{box-shadow:inset -18px 0 14px -14px rgba(62,95,76,.35);}
+}
