@@ -125,3 +125,9 @@ article h2{padding-left:12px;border-left:3px solid var(--main);}
   nav,.rail{-webkit-mask-image:linear-gradient(to right,#000 92%,transparent);mask-image:linear-gradient(to right,#000 92%,transparent);}
   .table-scroll{box-shadow:inset -18px 0 14px -14px rgba(62,95,76,.35);}
 }
+
+/* 2026-12-23 デザイン改善：確認日の注記は左の細線で本文と分ける。表の会社名の行は地色を敷いて見出しと分かるようにする */
+.checked{border-left:2px solid var(--hair);padding-left:10px;line-height:1.7;}
+.table-scroll table tr:first-child th{background:#f1ebdd;color:var(--ink);}
+.table-scroll th:first-child{background:var(--bg);}
+.table-scroll table tr:first-child th:first-child{background:#f1ebdd;}
