@@ -131,3 +131,7 @@ article h2{padding-left:12px;border-left:3px solid var(--main);}
 .table-scroll table tr:first-child th{background:#f1ebdd;color:var(--ink);}
 .table-scroll th:first-child{background:var(--bg);}
 .table-scroll table tr:first-child th:first-child{background:#f1ebdd;}
+
+/* 2026-12-24 デザイン改善：選び方の目安は薄い地色と左の線で、結論の場所だと分かるようにする */
+.pick{background:#f4efe2;border-left:3px solid var(--main);padding:6px 16px;margin:14px 0;}
+.pick p{margin:8px 0;}
