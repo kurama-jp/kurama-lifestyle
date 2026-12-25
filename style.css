@@ -135,3 +135,22 @@ article h2{padding-left:12px;border-left:3px solid var(--main);}
 /* 2026-12-24 デザイン改善：選び方の目安は薄い地色と左の線で、結論の場所だと分かるようにする */
 .pick{background:#f4efe2;border-left:3px solid var(--main);padding:6px 16px;margin:14px 0;}
 .pick p{margin:8px 0;}
+
+/* 2026-12-25 デザイン改善：期限のような日付は、本文に埋めず目立つ帯で示す。季節の絵には雪をふわりと降らせる */
+.deadline{background:#f7ece2;border-left:3px solid var(--accent);padding:6px 16px;margin:14px 0;}
+.deadline p{margin:8px 0;}
+.snow-wrap{position:relative;overflow:hidden;border-radius:10px;margin:0.8em 0 1.2em;}
+.snow-wrap .page-img{margin:0;}
+.snow-wrap::before,.snow-wrap::after{
+  content:"";position:absolute;inset:-40% 0 0 0;pointer-events:none;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.95) 2px, transparent 2.6px),
+    radial-gradient(circle, rgba(255,255,255,.8) 1.6px, transparent 2.2px),
+    radial-gradient(circle, rgba(255,255,255,.7) 1.2px, transparent 1.8px);
+  background-size:180px 180px,130px 130px,90px 90px;
+  background-position:0 0,40px 60px,80px 20px;
+  animation:snowfall 14s linear infinite;
+}
+.snow-wrap::after{animation-duration:22s;animation-delay:-9s;opacity:.7;}
+@keyframes snowfall{from{transform:translateY(0);}to{transform:translateY(180px);}}
+@media (prefers-reduced-motion:reduce){ .snow-wrap::before,.snow-wrap::after{animation:none;} }
