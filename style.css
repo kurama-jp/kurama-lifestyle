@@ -154,3 +154,11 @@ article h2{padding-left:12px;border-left:3px solid var(--main);}
 .snow-wrap::after{animation-duration:22s;animation-delay:-9s;opacity:.7;}
 @keyframes snowfall{from{transform:translateY(0);}to{transform:translateY(180px);}}
 @media (prefers-reduced-motion:reduce){ .snow-wrap::before,.snow-wrap::after{animation:none;} }
+.price-bars{margin:14px 0 18px;}
+.price-bars .bar-row{display:grid;grid-template-columns:8.5em 1fr auto;gap:10px;align-items:center;margin:7px 0;font-size:14px;}
+.price-bars .bar-track{background:#eee5d3;border-radius:999px;height:12px;overflow:hidden;}
+.price-bars .bar-fill{height:100%;background:var(--main);border-radius:999px;}
+.price-bars .bar-fill.soft{background:#9db8a6;}
+.price-bars .bar-fill.warm{background:var(--accent);}
+.price-bars .bar-amt{font-variant-numeric:tabular-nums;white-space:nowrap;}
+@media (max-width:520px){.price-bars .bar-row{grid-template-columns:7em 1fr auto;font-size:13px;}}
