@@ -162,3 +162,8 @@ article h2{padding-left:12px;border-left:3px solid var(--main);}
 .price-bars .bar-fill.warm{background:var(--accent);}
 .price-bars .bar-amt{font-variant-numeric:tabular-nums;white-space:nowrap;}
 @media (max-width:520px){.price-bars .bar-row{grid-template-columns:7em 1fr auto;font-size:13px;}}
+
+/* 2026-12-27 デザイン改善：料金の棒は左から伸びて現れる（長さの差に目が行く形。動きを減らす設定では止まる） */
+.price-bars .bar-fill{transform-origin:left center;animation:bargrow .9s ease-out both;}
+@keyframes bargrow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+@media (prefers-reduced-motion:reduce){ .price-bars .bar-fill{animation:none;} }
