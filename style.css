@@ -167,3 +167,10 @@ article h2{padding-left:12px;border-left:3px solid var(--main);}
 .price-bars .bar-fill{transform-origin:left center;animation:bargrow .9s ease-out both;}
 @keyframes bargrow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
 @media (prefers-reduced-motion:reduce){ .price-bars .bar-fill{animation:none;} }
+
+/* 2026-12-28 デザイン改善：料金の棒は上から順に少しずつ遅れて伸びる（目が上から下へ流れる形。動きを減らす設定では止まる） */
+.price-bars .bar-row:nth-child(2) .bar-fill{animation-delay:.08s;}
+.price-bars .bar-row:nth-child(3) .bar-fill{animation-delay:.16s;}
+.price-bars .bar-row:nth-child(4) .bar-fill{animation-delay:.24s;}
+.price-bars .bar-row:nth-child(5) .bar-fill{animation-delay:.32s;}
+.price-bars .bar-row:nth-child(6) .bar-fill{animation-delay:.40s;}
