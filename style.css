@@ -174,3 +174,14 @@ article h2{padding-left:12px;border-left:3px solid var(--main);}
 .price-bars .bar-row:nth-child(4) .bar-fill{animation-delay:.24s;}
 .price-bars .bar-row:nth-child(5) .bar-fill{animation-delay:.32s;}
 .price-bars .bar-row:nth-child(6) .bar-fill{animation-delay:.40s;}
+
+/* 2026-12-29 デザイン改善：音楽ページの見出し横に、音量バーのような小さな動き（動きを減らす設定では止まる） */
+.eq{display:inline-flex;align-items:flex-end;gap:3px;height:16px;margin-left:8px;vertical-align:baseline;}
+.eq i{display:block;width:4px;background:var(--main);border-radius:2px;animation:eqbounce 1.1s ease-in-out infinite alternate;}
+.eq i:nth-child(1){height:7px;}
+.eq i:nth-child(2){height:14px;animation-delay:.18s;background:var(--accent);}
+.eq i:nth-child(3){height:10px;animation-delay:.36s;}
+.eq i:nth-child(4){height:16px;animation-delay:.54s;background:#9db8a6;}
+@keyframes eqbounce{from{transform:scaleY(.45);}to{transform:scaleY(1);}}
+.eq i{transform-origin:bottom;}
+@media (prefers-reduced-motion:reduce){ .eq i{animation:none;} }
