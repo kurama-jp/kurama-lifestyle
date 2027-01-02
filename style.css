@@ -209,3 +209,11 @@ article h2{padding-left:12px;border-left:3px solid var(--main);}
 .prints i:nth-child(3){transform:rotate(8deg);animation-delay:.8s;}
 @keyframes printfan{from{margin-bottom:0;}to{margin-bottom:4px;}}
 @media (prefers-reduced-motion:reduce){ .prints i{animation:none;} }
+
+/* 2027-01-02 デザイン改善：家計簿ページの見出し横に、コインが積み上がる小さな動き（動きを減らす設定では止まる） */
+.coins{display:inline-flex;align-items:flex-end;gap:3px;margin-left:8px;vertical-align:baseline;}
+.coins i{display:block;width:12px;height:5px;background:#e8d9ae;border:1px solid var(--main);border-radius:999px;animation:coinrise 2.8s ease-in-out infinite alternate;}
+.coins i:nth-child(2){animation-delay:.35s;border-color:var(--accent);}
+.coins i:nth-child(3){animation-delay:.7s;}
+@keyframes coinrise{from{transform:translateY(0);}to{transform:translateY(-4px);}}
+@media (prefers-reduced-motion:reduce){ .coins i{animation:none;} }
